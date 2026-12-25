@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QTP Delivery Agent</title>
+<meta name="description" content="QTP Delivery Agent: a local Windows tool that uploads finalized research deliverables to a dedicated Google Drive folder, using only the drive.file scope.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>QTP Delivery Agent</h1>
+  <p>Local upload of finalized research deliverables to Google Drive</p>
+  <nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+</header>
+<main>
+  <h2>What it is</h2>
+  <p>QTP Delivery Agent is a small command-line program for Windows. It runs on its owner's own computer for a private research project (QTP). When a deliverable folder (reports and their SHA-256 checksum files) is explicitly declared as finalized, the agent checks its integrity and uploads it to one dedicated Google Drive folder, <code>QTP_LIVRAISONS_AUTO</code>, in the owner's account.</p>
+  <p>It is not a hosted service. There is no server, no website account and no telemetry. It is not distributed to the public: only its owner uses it, with their own Google account.</p>
+
+  <h2>How it uses Google Drive</h2>
+  <ul>
+    <li><strong>One permission only:</strong> <code>https://www.googleapis.com/auth/drive.file</code>. This lets the agent see and manage only the files and folders that it created itself. It cannot see any other file in the user's Drive.</li>
+    <li>When the user connects, the agent checks the permissions that were actually granted, using Google's <code>tokeninfo</code> endpoint. It refuses to continue if any permission other than <code>drive.file</code> is present.</li>
+    <li>It creates the folder <code>QTP_LIVRAISONS_AUTO</code> and one sub-folder per deliverable. It uploads the declared files without overwriting anything (an existing remote file is never replaced).</li>
+    <li>It lists the content of the folders it created to confirm that each file's size and SHA-256 checksum match. It uses the same listing to avoid uploading a duplicate.</li>
+    <li>It never deletes files from Google Drive.</li>
+  </ul>
+
+  <h2>Safeguards</h2>
+  <ul>
+    <li>A deliverable is sent only after an explicit local declaration. Nothing else on the computer is uploaded.</li>
+    <li>Files that look like secrets are refused: environment files, keys, tokens and credential files.</li>
+    <li>Files that changed after the declaration, or that do not match their checksums, are refused.</li>
+    <li>The Google authorization is stored only on the user's computer. It is encrypted, and Windows protects the encryption key for that user account only.</li>
+    <li>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+  </ul>
+
+  <h2>Technology</h2>
+  <p>The agent is written in Python. It uses the open-source tool <a href="https://rclone.org/">rclone</a>, run locally, to talk to the Google Drive API. It does not use artificial intelligence or machine learning.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this application can be raised in the <a href="https://github.com/whytzvvw7r-coder/qtp-delivery-agent-info/issues">issue tracker of this site's repository</a>.</p>
+
+  <p class="note">En français : QTP Delivery Agent est un outil local et personnel qui dépose sur Google Drive, dans un dossier dédié, les livraisons de recherche déclarées comme finalisées. Il utilise uniquement l'autorisation <code>drive.file</code> : il ne voit que les fichiers qu'il a lui-même créés. Il ne supprime rien et n'envoie aucune donnée à un tiers.</p>
+</main>
+<footer>QTP Delivery Agent · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></footer>
+</body>
+</html>

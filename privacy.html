@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — QTP Delivery Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Privacy Policy</h1>
+  <p>QTP Delivery Agent · Effective date: 25 December 2026</p>
+  <nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>
+</header>
+<main>
+  <h2>1. Summary</h2>
+  <p>QTP Delivery Agent ("the agent") is a local Windows program. It uploads deliverable folders that its user has explicitly declared as finalized to a dedicated folder in that user's own Google Drive. It runs entirely on the user's computer. <strong>The developer operates no server and receives no data from the agent.</strong> No user data is sold, shared, used for advertising or used to train artificial intelligence or machine-learning models.</p>
+
+  <h2>2. Google permission requested</h2>
+  <p>The agent requests a single OAuth scope:</p>
+  <table>
+    <tr><th>Scope</th><th>Why it is needed</th></tr>
+    <tr><td><code>https://www.googleapis.com/auth/drive.file</code></td><td>To create the folder <code>QTP_LIVRAISONS_AUTO</code> and its sub-folders, upload the declared files into them, and list those same folders to verify file sizes and SHA-256 checksums. This scope gives no access to files that the agent did not create.</td></tr>
+  </table>
+  <p>The agent requests no profile, email, contacts or full-Drive scope. After the user connects, it checks the granted scopes with Google's <code>tokeninfo</code> endpoint (<code>oauth2.googleapis.com</code>). If anything other than <code>drive.file</code> was granted, it stops and asks the user to revoke access.</p>
+
+  <h2>3. Google user data accessed and how it is used</h2>
+  <ul>
+    <li><strong>OAuth tokens</strong> (access and refresh tokens): used only to call the Google Drive API on the user's behalf.</li>
+    <li><strong>Metadata of files and folders created by the agent</strong> (names, sizes, identifiers, SHA-256 checksums, folder links): used to check that each upload is complete and correct, to avoid duplicate uploads, and to show the user a link to the uploaded deliverable.</li>
+  </ul>
+  <p>The agent does not read, modify or delete any other file in the user's Google Drive. It never deletes files, even those it created, and it never overwrites an existing remote file.</p>
+
+  <h2>4. Storage and protection</h2>
+  <ul>
+    <li>Tokens are stored only on the user's computer, in a local configuration file encrypted by rclone. The password for that file, and the OAuth client secret, are encrypted with the Windows Data Protection API (DPAPI) for the user's Windows account. The folder is restricted to that account and the operating system.</li>
+    <li>The agent keeps a local log and a local delivery register on the same computer. They contain deliverable names, file checksums, result statuses and Drive folder links. Token-like values are masked before anything is written to the log.</li>
+    <li>Uploaded files stay in the user's Google Drive, under the user's control and subject to <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
+  </ul>
+
+  <h2>5. Sharing and transfer</h2>
+  <p>Google user data is transferred only between the user's computer and Google's APIs, over HTTPS. It is not transferred to the developer or to any third party. The agent contains no analytics, tracking or advertising.</p>
+  <p><strong>Limited Use.</strong> QTP Delivery Agent's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>6. Retention and deletion</h2>
+  <ul>
+    <li>The user can revoke the agent's access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Tokens stop working immediately after revocation.</li>
+    <li>Deleting the agent's local data folder removes the stored tokens. Deleting its log and register files removes the local history.</li>
+    <li>Files uploaded to Google Drive are kept until the user deletes them in Google Drive.</li>
+  </ul>
+
+  <h2>7. Children</h2>
+  <p>The agent is a research tool and is not directed to children.</p>
+
+  <h2>8. Changes</h2>
+  <p>If the way the agent handles data changes, this page will be updated and its effective date revised. The history of changes is public in this site's repository.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions or requests about this policy can be raised in the <a href="https://github.com/whytzvvw7r-coder/qtp-delivery-agent-info/issues">issue tracker of this site's repository</a>.</p>
+
+  <h2>Résumé en français</h2>
+  <p class="note">L'agent fonctionne uniquement sur l'ordinateur de son utilisateur et demande la seule autorisation <code>drive.file</code>, qui limite l'accès aux fichiers qu'il a créés. Les jetons restent sur l'ordinateur, chiffrés (rclone et DPAPI). Aucune donnée n'est transmise au développeur ni à un tiers. L'agent ne supprime ni n'écrase aucun fichier sur Drive. L'accès se révoque sur myaccount.google.com/permissions. L'usage des données Google respecte la Google API Services User Data Policy, y compris les exigences « Limited Use ».</p>
+</main>
+<footer>QTP Delivery Agent · <a href="./">Home</a> · <a href="terms.html">Terms of Use</a></footer>
+</body>
+</html>
