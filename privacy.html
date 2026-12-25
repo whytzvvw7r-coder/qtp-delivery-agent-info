@@ -20,16 +20,19 @@
   <p>The agent requests a single OAuth scope:</p>
   <table>
     <tr><th>Scope</th><th>Why it is needed</th></tr>
-    <tr><td><code>https://www.googleapis.com/auth/drive.file</code></td><td>To create the folder <code>QTP_LIVRAISONS_AUTO</code> and its sub-folders, upload the declared files into them, and list those same folders to verify file sizes and SHA-256 checksums. This scope gives no access to files that the agent did not create.</td></tr>
+    <tr><td><code>https://www.googleapis.com/auth/drive.file</code></td><td>To create the folder <code>QTP_LIVRAISONS_AUTO</code> and its sub-folders, upload the declared files into them, list those same folders and download the uploaded files again to verify file sizes and SHA-256 checksums.</td></tr>
   </table>
+  <p><strong>What the scope allows.</strong> Google defines <code>drive.file</code> per file. It covers files and folders that an application creates, and files that the user chooses to open or share with that application. For those files, it allows reading, changing and deleting. It does not give access to the rest of the user's Drive.</p>
+  <p><strong>What the agent restricts itself to.</strong> The agent uses less than the scope allows. It has no file picker and no "open with" feature, so it offers no way to give it existing files. It works only in the folder <code>QTP_LIVRAISONS_AUTO</code>, and it never overwrites or deletes a file. These limits come from the agent's design, not from the scope.</p>
   <p>The agent requests no profile, email, contacts or full-Drive scope. After the user connects, it checks the granted scopes with Google's <code>tokeninfo</code> endpoint (<code>oauth2.googleapis.com</code>). If anything other than <code>drive.file</code> was granted, it stops and asks the user to revoke access.</p>
 
   <h2>3. Google user data accessed and how it is used</h2>
   <ul>
     <li><strong>OAuth tokens</strong> (access and refresh tokens): used only to call the Google Drive API on the user's behalf.</li>
     <li><strong>Metadata of files and folders created by the agent</strong> (names, sizes, identifiers, SHA-256 checksums, folder links): used to check that each upload is complete and correct, to avoid duplicate uploads, and to show the user a link to the uploaded deliverable.</li>
+    <li><strong>Content of the files uploaded by the agent</strong>: downloaded again after upload, only to recompute their SHA-256 checksums. This downloaded copy is not stored.</li>
   </ul>
-  <p>The agent does not read, modify or delete any other file in the user's Google Drive. It never deletes files, even those it created, and it never overwrites an existing remote file.</p>
+  <p>By design, the agent does not read, modify or delete any other file in the user's Google Drive. It never deletes files, even those it created, and it never overwrites an existing remote file.</p>
 
   <h2>4. Storage and protection</h2>
   <ul>
@@ -59,7 +62,7 @@
   <p>Questions or requests about this policy can be raised in the <a href="https://github.com/whytzvvw7r-coder/qtp-delivery-agent-info/issues">issue tracker of this site's repository</a>.</p>
 
   <h2>Résumé en français</h2>
-  <p class="note">L'agent fonctionne uniquement sur l'ordinateur de son utilisateur et demande la seule autorisation <code>drive.file</code>, qui limite l'accès aux fichiers qu'il a créés. Les jetons restent sur l'ordinateur, chiffrés (rclone et DPAPI). Aucune donnée n'est transmise au développeur ni à un tiers. L'agent ne supprime ni n'écrase aucun fichier sur Drive. L'accès se révoque sur myaccount.google.com/permissions. L'usage des données Google respecte la Google API Services User Data Policy, y compris les exigences « Limited Use ».</p>
+  <p class="note">L'agent fonctionne uniquement sur l'ordinateur de son utilisateur et demande la seule autorisation <code>drive.file</code>. Google la limite aux fichiers créés par l'application et à ceux que l'utilisateur ouvre ou partage avec elle. Par conception, l'agent se restreint davantage : il ne travaille que dans le dossier qu'il a créé. Il retélécharge les fichiers déposés, uniquement pour vérifier leurs empreintes. Les jetons restent sur l'ordinateur, chiffrés (rclone et DPAPI). Aucune donnée n'est transmise au développeur ni à un tiers. L'agent ne supprime ni n'écrase aucun fichier sur Drive. L'accès se révoque sur myaccount.google.com/permissions. L'usage des données Google respecte la Google API Services User Data Policy, y compris les exigences « Limited Use ».</p>
 </main>
 <footer>QTP Delivery Agent · <a href="./">Home</a> · <a href="terms.html">Terms of Use</a></footer>
 </body>

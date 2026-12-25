@@ -20,11 +20,12 @@
 
   <h2>How it uses Google Drive</h2>
   <ul>
-    <li><strong>One permission only:</strong> <code>https://www.googleapis.com/auth/drive.file</code>. This lets the agent see and manage only the files and folders that it created itself. It cannot see any other file in the user's Drive.</li>
+    <li><strong>One permission only:</strong> <code>https://www.googleapis.com/auth/drive.file</code>. Google defines this scope per file: it covers files and folders that an application creates, and files that the user chooses to open or share with that application. It does not give access to the rest of the user's Drive.</li>
+    <li><strong>Narrower use by design:</strong> the agent does not use everything this scope allows. It has no file picker and no "open with" feature, so it offers no way to give it existing files. It works only in the folder <code>QTP_LIVRAISONS_AUTO</code>, which it creates.</li>
     <li>When the user connects, the agent checks the permissions that were actually granted, using Google's <code>tokeninfo</code> endpoint. It refuses to continue if any permission other than <code>drive.file</code> is present.</li>
     <li>It creates the folder <code>QTP_LIVRAISONS_AUTO</code> and one sub-folder per deliverable. It uploads the declared files without overwriting anything (an existing remote file is never replaced).</li>
-    <li>It lists the content of the folders it created to confirm that each file's size and SHA-256 checksum match. It uses the same listing to avoid uploading a duplicate.</li>
-    <li>It never deletes files from Google Drive.</li>
+    <li>It lists the content of the folders it created to confirm that each file's size and SHA-256 checksum match. It also downloads the files again to recompute their checksums, and uses the listing to avoid uploading a duplicate.</li>
+    <li>It never deletes files from Google Drive. This is a restriction of the agent itself, not of the <code>drive.file</code> scope.</li>
   </ul>
 
   <h2>Safeguards</h2>
@@ -42,7 +43,7 @@
   <h2>Contact</h2>
   <p>Questions about this application can be raised in the <a href="https://github.com/whytzvvw7r-coder/qtp-delivery-agent-info/issues">issue tracker of this site's repository</a>.</p>
 
-  <p class="note">En français : QTP Delivery Agent est un outil local et personnel qui dépose sur Google Drive, dans un dossier dédié, les livraisons de recherche déclarées comme finalisées. Il utilise uniquement l'autorisation <code>drive.file</code> : il ne voit que les fichiers qu'il a lui-même créés. Il ne supprime rien et n'envoie aucune donnée à un tiers.</p>
+  <p class="note">En français : QTP Delivery Agent est un outil local et personnel qui dépose sur Google Drive, dans un dossier dédié, les livraisons de recherche déclarées comme finalisées. Il utilise uniquement l'autorisation <code>drive.file</code>, que Google limite aux fichiers créés par l'application et à ceux que l'utilisateur ouvre ou partage avec elle. Par conception, l'agent se restreint davantage : il ne travaille que dans le dossier qu'il a créé. Il ne supprime rien et n'envoie aucune donnée à un tiers.</p>
 </main>
 <footer>QTP Delivery Agent · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></footer>
 </body>
